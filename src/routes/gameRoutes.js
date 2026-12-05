@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const requireAuth = require("../middleware/authMiddleware");
 const gameService = require("../services/gameService");
+const gameRepository = require("../repositories/gameRepository");
 
 router.get("/games/new", requireAuth, (req, res) => {
     res.render("game-entry", { error: null });
@@ -32,6 +33,49 @@ router.post("/games", requireAuth, (req, res) => {
         res.redirect("/dashboard");
     } catch (error) {
         res.status(400).render("game-entry", {
+            error: error.message
+        });
+    }
+});
+
+router.get("/games/:id/edit", requireAuth, (req, res) => {
+    const game = gameRepository.getGameByIdForUser(
+        Number(req.params.id),
+        req.session.userId
+    );
+
+    if (!game) {
+        return res.status(404).send("Game not found.");
+    }
+
+    res.render("game-edit", { game, error: null });
+});
+
+router.post("/games/:id/edit", requireAuth, (req, res) => {
+    try {
+        const updated = gameService.updateGame(
+            req.session.userId,
+            Number(req.params.id),
+            req.body
+        );
+
+        if (!updated) {
+            return res.status(404).send("Game not found.");
+        }
+
+        res.redirect("/dashboard");
+    } catch (error) {
+        const game = gameRepository.getGameByIdForUser(
+            Number(req.params.id),
+            req.session.userId
+        );
+
+        if (!game) {
+            return res.status(404).send("Game not found.");
+        }
+
+        res.status(400).render("game-edit", {
+            game: { ...game, ...req.body },
             error: error.message
         });
     }

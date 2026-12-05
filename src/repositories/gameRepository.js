@@ -44,7 +44,83 @@ function getGamesByUser(userId) {
     `).all(userId);
 }
 
+function getGameByIdForUser(gameId, userId) {
+    return db.prepare(`
+        SELECT
+            Games.id,
+            Games.game_date,
+            Games.opponent,
+            BattingStats.at_bats AS atBats,
+            BattingStats.hits AS hits,
+            BattingStats.doubles AS doubles,
+            BattingStats.triples AS triples,
+            BattingStats.home_runs AS homeRuns,
+            BattingStats.walks AS walks,
+            BattingStats.hit_by_pitch AS hitByPitch,
+            BattingStats.sacrifice_flies AS sacrificeFlies,
+            BattingStats.strikeouts AS strikeouts,
+            BattingStats.stolen_bases AS stolenBases
+        FROM Games
+        JOIN BattingStats
+            ON Games.id = BattingStats.game_id
+        WHERE Games.id = ?
+        AND Games.user_id = ?
+    `).get(gameId, userId);
+}
+
+function updateGame(gameId, userId, game, stats) {
+    const update = db.transaction(() => {
+        const result = db.prepare(`
+            UPDATE Games
+            SET game_date = ?, opponent = ?
+            WHERE id = ? AND user_id = ?
+        `).run(
+            game.game_date,
+            game.opponent,
+            gameId,
+            userId
+        );
+
+        if (result.changes === 0) {
+            return false;
+        }
+
+        db.prepare(`
+            UPDATE BattingStats
+            SET at_bats = ?,
+                hits = ?,
+                doubles = ?,
+                triples = ?,
+                home_runs = ?,
+                walks = ?,
+                hit_by_pitch = ?,
+                sacrifice_flies = ?,
+                strikeouts = ?,
+                stolen_bases = ?
+            WHERE game_id = ?
+        `).run(
+            stats.atBats,
+            stats.hits,
+            stats.doubles,
+            stats.triples,
+            stats.homeRuns,
+            stats.walks,
+            stats.hitByPitch,
+            stats.sacrificeFlies,
+            stats.strikeouts,
+            stats.stolenBases,
+            gameId
+        );
+
+        return true;
+    });
+
+    return update();
+}
+
 module.exports = {
     createGame,
-    getGamesByUser
+    getGamesByUser,
+    getGameByIdForUser,
+    updateGame
 };
