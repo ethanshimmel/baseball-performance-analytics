@@ -52,6 +52,7 @@
                     <th>3B</th>
                     <th>HR</th>
                     <th>BB</th>
+                    <th>SB</th>
                 </tr>
 
                 <% games.forEach(game => { %>
@@ -64,6 +65,8 @@
                         <td><%= game.triples %></td>
                         <td><%= game.home_runs %></td>
                         <td><%= game.walks %></td>
+                        <td><%= game.stolen_bases %></td>
+                        <td><a href="/games/<%= game.id %>/edit">Edit</a></td>
                     </tr>
                 <% }); %>
             </table>

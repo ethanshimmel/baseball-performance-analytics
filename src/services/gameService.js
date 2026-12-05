@@ -43,7 +43,41 @@ function saveGame(userId, game, stats) {
     return gameRepository.createGame(userId, game, stats);
 }
 
+function updateGame(userId, gameId, data) {
+    const game = {
+        game_date: data.game_date,
+        opponent: data.opponent
+    };
+
+    const stats = {
+        atBats: Number(data.atBats),
+        hits: Number(data.hits),
+        doubles: Number(data.doubles),
+        triples: Number(data.triples),
+        homeRuns: Number(data.homeRuns),
+        walks: Number(data.walks),
+        hitByPitch: Number(data.hitByPitch),
+        sacrificeFlies: Number(data.sacrificeFlies),
+        strikeouts: Number(data.strikeouts),
+        stolenBases: Number(data.stolenBases)
+    };
+
+    if (!game.game_date || !game.opponent.trim()) {
+        throw new Error("Date and opponent are required.");
+    }
+
+    validateStats(stats);
+
+    return gameRepository.updateGame(
+        gameId,
+        userId,
+        game,
+        stats
+    );
+}
+
 module.exports = {
     saveGame,
-    validateStats
+    validateStats,
+    updateGame
 };
