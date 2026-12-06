@@ -18,6 +18,10 @@ record game statistics and track season performance.
 - Input validation
 - Season batting totals
 - AVG, OBP, SLG, and OPS calculations
+- Editing existing game statistics.
+- Deleting games from the dashboard.
+- Filtering game history by date and opponent.
+- Visualizing batting average and OPS using Chart.js.
 
 ## Architecture
 The application uses a layered architecture.
@@ -41,12 +45,7 @@ Run npm test.
 
 ## Current Limitations
 - Statistics are entered manually.
-- Users cannot yet edit or delete games.
-- Advanced charts and performance filters are planned
-  for future development.
 
 ## Future Enhancements
-- Game editing and deletion
-- Performance charts
 - CSV import and export
 - Advanced statistical analysis
