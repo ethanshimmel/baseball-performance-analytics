@@ -81,4 +81,17 @@ router.post("/games/:id/edit", requireAuth, (req, res) => {
     }
 });
 
+router.post("/games/:id/delete", requireAuth, (req, res) => {
+    const deleted = gameService.deleteGame(
+        req.session.userId,
+        Number(req.params.id)
+    );
+
+    if (!deleted) {
+        return res.status(404).send("Game not found.");
+    }
+
+    res.redirect("/dashboard");
+});
+
 module.exports = router;
