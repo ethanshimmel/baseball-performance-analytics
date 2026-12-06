@@ -68,6 +68,50 @@ function getGameByIdForUser(gameId, userId) {
     `).get(gameId, userId);
 }
 
+function getFilteredGames(userId, filters) {
+    let sql = `
+        SELECT
+            Games.id,
+            Games.game_date,
+            Games.opponent,
+            BattingStats.at_bats,
+            BattingStats.hits,
+            BattingStats.doubles,
+            BattingStats.triples,
+            BattingStats.home_runs,
+            BattingStats.walks,
+            BattingStats.hit_by_pitch,
+            BattingStats.sacrifice_flies,
+            BattingStats.strikeouts,
+            BattingStats.stolen_bases
+        FROM Games
+        JOIN BattingStats
+            ON Games.id = BattingStats.game_id
+        WHERE Games.user_id = ?
+    `;
+
+    const params = [userId];
+
+    if (filters.startDate) {
+        sql += " AND Games.game_date >= ?";
+        params.push(filters.startDate);
+    }
+
+    if (filters.endDate) {
+        sql += " AND Games.game_date <= ?";
+        params.push(filters.endDate);
+    }
+
+    if (filters.opponent) {
+        sql += " AND Games.opponent LIKE ?";
+        params.push(`%${filters.opponent}%`);
+    }
+
+    sql += " ORDER BY Games.game_date DESC";
+
+    return db.prepare(sql).all(...params);
+}
+
 function updateGame(gameId, userId, game, stats) {
     const update = db.transaction(() => {
         const result = db.prepare(`
@@ -130,5 +174,6 @@ module.exports = {
     getGamesByUser,
     getGameByIdForUser,
     updateGame,
-    deleteGame
+    deleteGame,
+    getFilteredGames
 };

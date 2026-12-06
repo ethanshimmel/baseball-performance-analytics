@@ -47,7 +47,36 @@
         </p>
     </div>
 
+
     <h2>Game History</h2>
+
+    <h2>Filter Game History</h2>
+
+    <form action="/dashboard" method="GET" class="filter-form">
+
+        <div class="filter-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" name="startDate" value="<%= filters.startDate %>">
+        </div>
+
+        <div class="filter-group">
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate" name="endDate" value="<%= filters.endDate %>">
+        </div>
+
+        <div class="filter-group">
+            <label for="opponent">Opponent</label>
+            <input type="text" id="opponent" name="opponent" placeholder="Search opponent"
+                value="<%= filters.opponent %>">
+        </div>
+
+        <div class="filter-buttons">
+            <button type="submit">Apply</button>
+            <a href="/dashboard">Clear</a>
+        </div>
+
+    </form>
+
 
     <% if (games.length===0) { %>
         <p>No games entered yet. Add your first game to get started.</p>
