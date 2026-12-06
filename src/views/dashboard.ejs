@@ -16,6 +16,10 @@
                 + Create New Game
             </a>
 
+            <a href="/games/export" class="action-button">
+                Export Statistics
+            </a>
+
             <form action="/logout" method="POST" class="logout-form">
                 <button type="submit" class="logout-button">
                     Log Out
@@ -105,7 +109,7 @@
                                 <%= game.opponent %>
                             </td>
                             <td>
-                                <%= game.at_bats %>
+                                <%= game.atBats %>
                             </td>
                             <td>
                                 <%= game.hits %>
@@ -117,13 +121,13 @@
                                 <%= game.triples %>
                             </td>
                             <td>
-                                <%= game.home_runs %>
+                                <%= game.homeRuns %>
                             </td>
                             <td>
                                 <%= game.walks %>
                             </td>
                             <td>
-                                <%= game.stolen_bases %>
+                                <%= game.stolenBases %>
                             </td>
                             <td class="actions-cell">
                                 <a href="/games/<%= game.id %>/edit" class="edit-button">
@@ -142,56 +146,56 @@
                 </table>
             </div>
             <% } %>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-        <div class="chart-container">
-            <h2>Season Performance</h2>
-            <div class="chart-area">
-                <canvas id="performanceChart"></canvas>
-            </div>
-        </div>
+                <div class="chart-container">
+                    <h2>Season Performance</h2>
+                    <div class="chart-area">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
 
-        <script>
-            const chartData = <%- JSON.stringify(chartData) %>;
+                <script>
+                    const chartData = <%- JSON.stringify(chartData) %>;
 
-            const ctx = document
-                .getElementById("performanceChart")
-                .getContext("2d");
+                    const ctx = document
+                        .getElementById("performanceChart")
+                        .getContext("2d");
 
-            new Chart(ctx, {
-                type: "line",
+                    new Chart(ctx, {
+                        type: "line",
 
-                data: {
-                    labels: chartData.labels,
+                        data: {
+                            labels: chartData.labels,
 
-                    datasets: [
-                        {
-                            label: "Batting Average",
-                            data: chartData.battingAverage,
-                            borderWidth: 2,
-                            tension: 0.3
+                            datasets: [
+                                {
+                                    label: "Batting Average",
+                                    data: chartData.battingAverage,
+                                    borderWidth: 2,
+                                    tension: 0.3
+                                },
+                                {
+                                    label: "OPS",
+                                    data: chartData.ops,
+                                    borderWidth: 2,
+                                    tension: 0.3
+                                }
+                            ]
                         },
-                        {
-                            label: "OPS",
-                            data: chartData.ops,
-                            borderWidth: 2,
-                            tension: 0.3
-                        }
-                    ]
-                },
 
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
 
-                    scales: {
-                        y: {
-                            beginAtZero: true
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
                         }
-                    }
-                }
-            });
-        </script>
+                    });
+                </script>
 </body>
 
 </html>
