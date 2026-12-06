@@ -18,7 +18,7 @@ router.get("/dashboard", requireAuth, (req, res) => {
 
     const chartData = {
         labels: games.map(game =>
-            `${game.game_date} - ${game.opponent}`
+            `${game.gameDate} - ${game.opponent}`
         ).reverse(),
 
         battingAverage: games.map(game => {

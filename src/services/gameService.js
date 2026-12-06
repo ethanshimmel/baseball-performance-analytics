@@ -45,7 +45,7 @@ function saveGame(userId, game, stats) {
 
 function updateGame(userId, gameId, data) {
     const game = {
-        game_date: data.game_date,
+        gameDate: data.gameDate,
         opponent: data.opponent
     };
 
@@ -62,7 +62,7 @@ function updateGame(userId, gameId, data) {
         stolenBases: Number(data.stolenBases)
     };
 
-    if (!game.game_date || !game.opponent.trim()) {
+    if (!game.gameDate || !game.opponent.trim()) {
         throw new Error("Date and opponent are required.");
     }
 

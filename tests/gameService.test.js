@@ -10,7 +10,7 @@ const gameRepository = require("../src/repositories/gameRepository");
 
 describe("Game Service Tests", () => {
     const validGame = {
-        game_date: "2026-04-10",
+        gameDate: "2026-04-10",
         opponent: "Example College"
     };
 

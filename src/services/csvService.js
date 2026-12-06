@@ -1,8 +1,24 @@
-
 const { stringify } = require("csv-stringify/sync");
 const gameRepository = require("../repositories/gameRepository");
+const { parse } = require("csv-parse/sync");
+const gameService = require("./gameService");
 
 const csvHeaders = [
+    "gameDate",
+    "opponent",
+    "atBats",
+    "hits",
+    "doubles",
+    "triples",
+    "homeRuns",
+    "walks",
+    "hitByPitch",
+    "sacrificeFlies",
+    "strikeouts",
+    "stolenBases"
+];
+
+const requiredHeaders = [
     "gameDate",
     "opponent",
     "atBats",
@@ -48,6 +64,102 @@ function exportGames(userId) {
     });
 }
 
+
+
+function importGames(userId, fileBuffer) {
+    let headers = [];
+
+    const records = parse(fileBuffer, {
+        columns: (header) => {
+            headers = header;
+            return header;
+        },
+        skip_empty_lines: true,
+        trim: true,
+        bom: true
+    });
+
+    const results = {
+        imported: 0,
+        failed: 0,
+        errors: []
+    };
+
+    // Check headers before processing rows
+    const missingHeaders = requiredHeaders.filter(
+        header => !headers.includes(header)
+    );
+
+    if (missingHeaders.length > 0) {
+        return {
+            imported: 0,
+            failed: 1,
+            errors: [{
+                row: 1,
+                message: `Missing columns: ${missingHeaders.join(", ")}`
+            }]
+        };
+    }
+
+    records.forEach((record, index) => {
+        const rowNumber = index + 2;
+
+        try {
+            if (!record.gameDate || !record.gameDate.trim()) {
+                throw new Error("Game date is required.");
+            }
+
+            if (!record.opponent || !record.opponent.trim()) {
+                throw new Error("Opponent is required.");
+            }
+
+            const stats = {};
+            const statFields = requiredHeaders.slice(2);
+
+            statFields.forEach(field => {
+                const value = record[field];
+
+                if (value === undefined || value.trim() === "") {
+                    throw new Error(`${field} is required.`);
+                }
+
+                const number = Number(value);
+
+                if (!Number.isInteger(number) || number < 0) {
+                    throw new Error(
+                        `${field} must be a nonnegative whole number.`
+                    );
+                }
+
+                stats[field] = number;
+            });
+
+            gameService.saveGame(
+                userId,
+                {
+                    date: record.gameDate,
+                    opponent: record.opponent
+                },
+                stats
+            );
+
+            results.imported++;
+
+        } catch (error) {
+            results.failed++;
+
+            results.errors.push({
+                row: rowNumber,
+                message: error.message
+            });
+        }
+    });
+
+    return results;
+}
+
+
 module.exports = {
-    exportGames
+    exportGames,
+    importGames
 };
