@@ -22,26 +22,26 @@ router.get("/dashboard", requireAuth, (req, res) => {
         ).reverse(),
 
         battingAverage: games.map(game => {
-            return game.at_bats === 0
+            return game.atBats === 0
                 ? 0
-                : game.hits / game.at_bats;
+                : game.hits / game.atBats;
         }).reverse(),
 
         ops: games.map(game => {
-            const atBats = game.at_bats;
+            const atBats = game.atBats;
             const hits = game.hits;
             const walks = game.walks;
-            const hbp = game.hit_by_pitch;
-            const sacrificeFlies = game.sacrifice_flies;
+            const hbp = game.hitByPitch;
+            const sacrificeFlies = game.sacrificeFlies;
 
             const singles =
-                hits - game.doubles - game.triples - game.home_runs;
+                hits - game.doubles - game.triples - game.homeRuns;
 
             const totalBases =
                 singles +
                 (game.doubles * 2) +
                 (game.triples * 3) +
-                (game.home_runs * 4);
+                (game.homeRuns * 4);
 
             const obpDenominator =
                 atBats + walks + hbp + sacrificeFlies;

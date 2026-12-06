@@ -74,16 +74,16 @@ function getFilteredGames(userId, filters) {
             Games.id,
             Games.game_date,
             Games.opponent,
-            BattingStats.at_bats,
-            BattingStats.hits,
-            BattingStats.doubles,
-            BattingStats.triples,
-            BattingStats.home_runs,
-            BattingStats.walks,
-            BattingStats.hit_by_pitch,
-            BattingStats.sacrifice_flies,
-            BattingStats.strikeouts,
-            BattingStats.stolen_bases
+            BattingStats.at_bats AS atBats,
+            BattingStats.hits AS hits,
+            BattingStats.doubles AS doubles,
+            BattingStats.triples AS triples,
+            BattingStats.home_runs AS homeRuns,
+            BattingStats.walks AS walks,
+            BattingStats.hit_by_pitch AS hitByPitch,
+            BattingStats.sacrifice_flies AS sacrificeFlies,
+            BattingStats.strikeouts AS strikeouts,
+            BattingStats.stolen_bases AS stolenBases
         FROM Games
         JOIN BattingStats
             ON Games.id = BattingStats.game_id

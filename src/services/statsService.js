@@ -30,16 +30,16 @@ function calculateOPS(obp, slg) {
 
 function calculateSeasonStats(games) {
     const totals = games.reduce((result, game) => {
-        result.atBats += game.at_bats;
+        result.atBats += game.atBats;
         result.hits += game.hits;
         result.doubles += game.doubles;
         result.triples += game.triples;
-        result.homeRuns += game.home_runs;
+        result.homeRuns += game.homeRuns;
         result.walks += game.walks;
-        result.hitByPitch += game.hit_by_pitch;
-        result.sacrificeFlies += game.sacrifice_flies;
+        result.hitByPitch += game.hitByPitch;
+        result.sacrificeFlies += game.sacrificeFlies;
         result.strikeouts += game.strikeouts;
-        result.stolenBases += game.stolen_bases;
+        result.stolenBases += game.stolenBases;
 
         return result;
     }, {

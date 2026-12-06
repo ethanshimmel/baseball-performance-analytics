@@ -3,6 +3,7 @@ const router = express.Router();
 const requireAuth = require("../middleware/authMiddleware");
 const gameService = require("../services/gameService");
 const gameRepository = require("../repositories/gameRepository");
+const csvService = require("../services/csvService");
 
 router.get("/games/new", requireAuth, (req, res) => {
     res.render("game-entry", { error: null });
@@ -92,6 +93,25 @@ router.post("/games/:id/delete", requireAuth, (req, res) => {
     }
 
     res.redirect("/dashboard");
+});
+
+
+router.get("/games/export", requireAuth, (req, res) => {
+    try {
+        const csv = csvService.exportGames(req.session.userId);
+
+        res.setHeader("Content-Type", "text/csv; charset=utf-8");
+
+        res.setHeader(
+            "Content-Disposition",
+            "attachment; filename=baseball-statistics.csv"
+        );
+
+        res.send(csv);
+    } catch (error) {
+        console.error("CSV export error:", error);
+        res.status(500).send("Unable to export statistics.");
+    }
 });
 
 module.exports = router;
