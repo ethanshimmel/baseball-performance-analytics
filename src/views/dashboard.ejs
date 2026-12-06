@@ -142,6 +142,56 @@
                 </table>
             </div>
             <% } %>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <div class="chart-container">
+            <h2>Season Performance</h2>
+            <div class="chart-area">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+
+        <script>
+            const chartData = <%- JSON.stringify(chartData) %>;
+
+            const ctx = document
+                .getElementById("performanceChart")
+                .getContext("2d");
+
+            new Chart(ctx, {
+                type: "line",
+
+                data: {
+                    labels: chartData.labels,
+
+                    datasets: [
+                        {
+                            label: "Batting Average",
+                            data: chartData.battingAverage,
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: "OPS",
+                            data: chartData.ops,
+                            borderWidth: 2,
+                            tension: 0.3
+                        }
+                    ]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
 </body>
 
 </html>
