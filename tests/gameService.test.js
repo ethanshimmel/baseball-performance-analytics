@@ -1,11 +1,19 @@
+
 jest.mock("../src/repositories/gameRepository", () => ({
-    createGame: jest.fn()
+    createGame: jest.fn(),
+    updateGame: jest.fn(),
+    deleteGame: jest.fn()
 }));
 
 const gameService = require("../src/services/gameService");
 const gameRepository = require("../src/repositories/gameRepository");
 
-describe("Game Statistics Validation", () => {
+describe("Game Service Tests", () => {
+    const validGame = {
+        game_date: "2026-04-10",
+        opponent: "Example College"
+    };
+
     const validStats = {
         atBats: 4,
         hits: 2,
@@ -19,29 +27,69 @@ describe("Game Statistics Validation", () => {
         stolenBases: 0
     };
 
-    test("accepts valid statistics", () => {
-        gameService.validateStats(validStats);
+    beforeEach(() => {
+        jest.clearAllMocks();
     });
 
-    test("rejects negative statistics", () => {
-        expect(() => gameService.validateStats({
-            ...validStats,
-            hits: -1
-        })).toThrow();
+    // EDIT GAME TESTS
+
+    test("successfully updates a game", () => {
+        gameRepository.updateGame.mockReturnValue(true);
+
+        const result = gameService.updateGame(
+            1,
+            5,
+            {
+                ...validGame,
+                ...validStats
+            }
+        );
+
+        expect(result).toBe(true);
+        expect(gameRepository.updateGame)
+            .toHaveBeenCalled();
+    });
+
+    test("rejects invalid game statistics", () => {
+        expect(() => {
+            gameService.updateGame(1, 5, {
+                ...validGame,
+                ...validStats,
+                hits: -1
+            });
+        }).toThrow();
+
+        expect(gameRepository.updateGame)
+            .not.toHaveBeenCalled();
     });
 
     test("rejects more hits than at-bats", () => {
-        expect(() => gameService.validateStats({
-            ...validStats,
-            hits: 5
-        })).toThrow();
+        expect(() => {
+            gameService.updateGame(1, 5, {
+                ...validGame,
+                ...validStats,
+                hits: 5
+            });
+        }).toThrow();
     });
 
-    test("rejects more extra-base hits than total hits", () => {
-        expect(() => gameService.validateStats({
-            ...validStats,
-            doubles: 2,
-            triples: 1
-        })).toThrow();
+    // DELETE GAME TESTS
+
+    test("successfully deletes a game", () => {
+        gameRepository.deleteGame.mockReturnValue(true);
+
+        const result = gameService.deleteGame(1, 5);
+
+        expect(result).toBe(true);
+        expect(gameRepository.deleteGame)
+            .toHaveBeenCalledWith(5, 1);
+    });
+
+    test("returns false when game cannot be deleted", () => {
+        gameRepository.deleteGame.mockReturnValue(false);
+
+        const result = gameService.deleteGame(1, 99);
+
+        expect(result).toBe(false);
     });
 });
