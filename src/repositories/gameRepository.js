@@ -118,9 +118,17 @@ function updateGame(gameId, userId, game, stats) {
     return update();
 }
 
+function deleteGame(gameId, userId) {
+    return db.prepare(`
+        DELETE FROM Games
+        WHERE id = ? AND user_id = ?
+    `).run(gameId, userId).changes > 0;
+}
+
 module.exports = {
     createGame,
     getGamesByUser,
     getGameByIdForUser,
-    updateGame
+    updateGame,
+    deleteGame
 };

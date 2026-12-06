@@ -76,8 +76,13 @@ function updateGame(userId, gameId, data) {
     );
 }
 
+function deleteGame(userId, gameId) {
+    return gameRepository.deleteGame(gameId, userId);
+}
+
 module.exports = {
     saveGame,
     validateStats,
-    updateGame
+    updateGame,
+    deleteGame
 };

@@ -217,6 +217,52 @@ th {
     background: #555;
 }
 
+.actions-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-block;
+    width: auto;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-button {
+    background-color: #2563eb;
+    color: white;
+}
+
+.delete-button {
+    background-color: #b42318;
+    color: white;
+    border: none;
+}
+
+.actions-cell form {
+    display: inline;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.actions-cell .delete-button {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+}
+
 /* Mobile Dashboard Header */
 @media (max-width: 600px) {
     body {
@@ -255,5 +301,14 @@ th {
     .action-button,
     .logout-button {
         flex: 1;
+    }
+        .actions-cell {
+        gap: 5px;
+    }
+
+    .edit-button,
+    .delete-button {
+        padding: 5px 7px;
+        font-size: 12px;
     }
 }
