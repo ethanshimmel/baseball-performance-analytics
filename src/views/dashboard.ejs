@@ -81,6 +81,14 @@
 
     </form>
 
+    <form action="/games/import" method="POST" enctype="multipart/form-data">
+        <label for="csvFile">Import Game Statistics</label>
+
+        <input type="file" id="csvFile" name="csvFile" accept=".csv" required>
+
+        <button type="submit">Import CSV</button>
+    </form>
+
 
     <% if (games.length===0) { %>
         <p>No games entered yet. Add your first game to get started.</p>
@@ -103,7 +111,7 @@
                     <% games.forEach(game=> { %>
                         <tr>
                             <td>
-                                <%= game.game_date %>
+                                <%= game.gameDate %>
                             </td>
                             <td>
                                 <%= game.opponent %>

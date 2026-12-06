@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Import Results</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>CSV Import Results</h1>
+
+        <p>
+            Successfully imported:
+            <strong><%= results.imported %></strong>
+        </p>
+
+        <p>
+            Failed rows:
+            <strong><%= results.failed %></strong>
+        </p>
+
+        <% if (results.errors.length > 0) { %>
+            <h2>Import Errors</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Row</th>
+                        <th>Error</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% results.errors.forEach(error => { %>
+                        <tr>
+                            <td><%= error.row %></td>
+                            <td><%= error.message %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+
+        <a href="/dashboard">Return to Dashboard</a>
+    </div>
+</body>
+</html>

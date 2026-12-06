@@ -5,7 +5,7 @@ function createGame(userId, game, stats) {
         const gameResult = db.prepare(`
             INSERT INTO Games (user_id, game_date, opponent)
             VALUES (?, ?, ?)
-        `).run(userId, game.date, game.opponent);
+        `).run(userId, game.gameDate, game.opponent);
 
         db.prepare(`
             INSERT INTO BattingStats (
@@ -34,11 +34,30 @@ function createGame(userId, game, stats) {
     return saveGame();
 }
 
+
 function getGamesByUser(userId) {
     return db.prepare(`
-        SELECT Games.*, BattingStats.*
+        SELECT
+            Games.id AS gameId,
+            Games.user_id AS userId,
+            Games.game_date AS gameDate,
+            Games.opponent AS opponent,
+
+            BattingStats.at_bats AS atBats,
+            BattingStats.hits AS hits,
+            BattingStats.doubles AS doubles,
+            BattingStats.triples AS triples,
+            BattingStats.home_runs AS homeRuns,
+            BattingStats.walks AS walks,
+            BattingStats.hit_by_pitch AS hitByPitch,
+            BattingStats.sacrifice_flies AS sacrificeFlies,
+            BattingStats.strikeouts AS strikeouts,
+            BattingStats.stolen_bases AS stolenBases
+
         FROM Games
-        JOIN BattingStats ON Games.id = BattingStats.game_id
+        JOIN BattingStats
+            ON Games.id = BattingStats.game_id
+
         WHERE Games.user_id = ?
         ORDER BY Games.game_date DESC
     `).all(userId);
@@ -48,7 +67,7 @@ function getGameByIdForUser(gameId, userId) {
     return db.prepare(`
         SELECT
             Games.id,
-            Games.game_date,
+            Games.game_date AS gameDate,
             Games.opponent,
             BattingStats.at_bats AS atBats,
             BattingStats.hits AS hits,
@@ -72,7 +91,7 @@ function getFilteredGames(userId, filters) {
     let sql = `
         SELECT
             Games.id,
-            Games.game_date,
+            Games.game_date AS gameDate,
             Games.opponent,
             BattingStats.at_bats AS atBats,
             BattingStats.hits AS hits,
@@ -119,7 +138,7 @@ function updateGame(gameId, userId, game, stats) {
             SET game_date = ?, opponent = ?
             WHERE id = ? AND user_id = ?
         `).run(
-            game.game_date,
+            game.gameDate,
             game.opponent,
             gameId,
             userId
