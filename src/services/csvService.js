@@ -137,7 +137,7 @@ function importGames(userId, fileBuffer) {
             gameService.saveGame(
                 userId,
                 {
-                    date: record.gameDate,
+                    gameDate: record.gameDate,
                     opponent: record.opponent
                 },
                 stats

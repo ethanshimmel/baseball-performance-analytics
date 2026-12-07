@@ -33,15 +33,28 @@ function validateStats(stats) {
     }
 }
 
+
 function saveGame(userId, game, stats) {
-    if (!game.date || !game.opponent.trim()) {
+    // Accept the different date names that may come from CSV files.
+    const gameDate = game.gameDate || game.date || game.game_date;
+
+    if (!gameDate || !game.opponent || !game.opponent.trim()) {
         throw new Error("Enter a game date and opponent.");
     }
 
     validateStats(stats);
 
-    return gameRepository.createGame(userId, game, stats);
+    return gameRepository.createGame(
+        userId,
+        {
+            ...game,
+            gameDate: gameDate,
+            opponent: game.opponent.trim()
+        },
+        stats
+    );
 }
+
 
 function updateGame(userId, gameId, data) {
     const game = {
