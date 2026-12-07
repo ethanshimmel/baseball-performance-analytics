@@ -69,31 +69,28 @@ router.get("/games/:id/edit", requireAuth, (req, res) => {
     res.render("game-edit", { game, error: null });
 });
 
+
 router.post("/games/:id/edit", requireAuth, (req, res) => {
     try {
-        const game = {
+        const data = {
             gameDate: req.body.gameDate,
-            opponent: req.body.opponent
-        };
-
-        const stats = {
-            atBats: Number(req.body.atBats),
-            hits: Number(req.body.hits),
-            doubles: Number(req.body.doubles),
-            triples: Number(req.body.triples),
-            homeRuns: Number(req.body.homeRuns),
-            walks: Number(req.body.walks),
-            hitByPitch: Number(req.body.hitByPitch),
-            sacrificeFlies: Number(req.body.sacrificeFlies),
-            strikeouts: Number(req.body.strikeouts),
-            stolenBases: Number(req.body.stolenBases)
+            opponent: req.body.opponent,
+            atBats: req.body.atBats,
+            hits: req.body.hits,
+            doubles: req.body.doubles,
+            triples: req.body.triples,
+            homeRuns: req.body.homeRuns,
+            walks: req.body.walks,
+            hitByPitch: req.body.hitByPitch,
+            sacrificeFlies: req.body.sacrificeFlies,
+            strikeouts: req.body.strikeouts,
+            stolenBases: req.body.stolenBases
         };
 
         const updated = gameService.updateGame(
             req.session.userId,
             Number(req.params.id),
-            game,
-            stats
+            data
         );
 
         if (!updated) {
@@ -118,6 +115,7 @@ router.post("/games/:id/edit", requireAuth, (req, res) => {
         });
     }
 });
+
 
 router.post("/games/:id/delete", requireAuth, (req, res) => {
     const deleted = gameService.deleteGame(
