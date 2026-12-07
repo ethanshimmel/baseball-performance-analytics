@@ -79,7 +79,6 @@ function updateGame(userId, gameId, data) {
         throw new Error("Date and opponent are required.");
     }
 
-    console.log("Stats received when editing:", stats);
     validateStats(stats);
 
     return gameRepository.updateGame(
